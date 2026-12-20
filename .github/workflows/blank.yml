@@ -21,16 +21,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Build debug APK
         run: |
           if [ -f ./gradlew ]; then
             chmod +x ./gradlew
             ./gradlew assembleDebug --no-daemon
           else
-            yes | sdkmanager --licenses >/dev/null || true
             gradle wrapper --gradle-version 8.9 --distribution-type bin
             chmod +x ./gradlew
             ./gradlew assembleDebug --no-daemon
